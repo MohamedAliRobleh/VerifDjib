@@ -29,6 +29,9 @@
     { "text": "Rappel : paiement de votre facture electricite avant le 30, sinon coupure", "numero": null, "label": "legitime" },
     { "text": "Transfert de 5000 FDJ recu de Fatouma via D-Money", "numero": null, "label": "legitime" },
     { "text": "mrc bcp pr le cadeau d'anniversaire, on se voit ce soir", "numero": null, "label": "legitime" },
-    { "text": "Rdv urgent chez le dentiste demain matin, n'oublie pas", "numero": null, "label": "legitime" }
+    { "text": "Rdv urgent chez le dentiste demain matin, n'oublie pas", "numero": null, "label": "legitime" },
+    { "text": "Code secret requis, merci de nous le transmettre rapidement", "numero": null, "label": "arnaque" },
+    { "text": "Merci de bien vouloir nous communiquer dans les plus brefs delais votre code secret", "numero": null, "label": "arnaque" },
+    { "text": "Ne communiquez jamais votre code a qui que ce soit, ni par SMS ni par telephone", "numero": null, "label": "legitime" }
   ]
 }

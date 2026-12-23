@@ -34,6 +34,23 @@ test('detecte toujours une demande explicite meme avec donner a l infinitif', ()
   assert.ok(result.score >= 30);
 });
 
+test('detecte une demande meme quand le mot-code precede le verbe', () => {
+  const result = scoreRules('Code secret requis, merci de nous le transmettre rapidement');
+  assert.ok(result.score >= 30, `score attendu >= 30, obtenu ${result.score}`);
+});
+
+test('detecte une demande meme avec beaucoup de mots entre le verbe et le mot-code', () => {
+  const result = scoreRules(
+    'Merci de bien vouloir nous communiquer dans les plus brefs delais votre code secret'
+  );
+  assert.ok(result.score >= 30, `score attendu >= 30, obtenu ${result.score}`);
+});
+
+test('un conseil de securite au negatif n est pas une demande de code', () => {
+  const result = scoreRules('Ne communiquez jamais votre code a qui que ce soit');
+  assert.equal(result.score, 0, `score attendu 0, obtenu ${result.score}`);
+});
+
 test('le score est plafonne a 100', () => {
   const result = scoreRules(
     'URGENT code secret pin mot de passe felicitations vous avez gagne loterie tombola cadeau gratuit compte bloque suspendu carte bloquee transferer argent frais verser'

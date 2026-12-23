@@ -35,6 +35,11 @@
 - Webhook Twilio (`api/twilio-webhook.js`) **desactive** sauf `TWILIO_ENABLED=true` + signature
   verifiee (`lib/twilioSignature.js`). Ne jamais l'activer sans acces fournis explicitement.
 - Limitation de requetes en memoire par IP (`lib/rateLimit.js`) sur `/api/verify`,
-  `/api/report`, `/api/whatsapp` — a remplacer par un store partage si le trafic grandit
-  (limite connue : ne tient pas compte entre plusieurs instances serverless).
+  `/api/report`, `/api/whatsapp`, `/api/dashboard`, `/api/export` — a remplacer par un
+  store partage si le trafic grandit (limite connue : ne tient pas compte entre
+  plusieurs instances serverless).
+- IP client lue via `x-vercel-forwarded-for` (fallback `x-forwarded-for`), voir
+  `lib/http.js`. La documentation Vercel ne garantit pas explicitement une protection
+  totale contre la usurpation d'IP : **a verifier sur un vrai deploiement** avant de
+  compter dessus pour autre chose que freiner les abus les plus simples.
 - Ne jamais afficher ni committer de secret (cles, tokens) dans le code ou `.env`.
