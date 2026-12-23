@@ -1,7 +1,7 @@
 const VERDICT_LABELS = {
-  danger: 'Danger : signes clairs d’arnaque',
-  suspect: 'Suspect : restez prudent',
-  ok: 'Aucun signe d’arnaque detecte'
+  danger: 'Danger',
+  suspect: 'Suspect',
+  ok: 'OK'
 };
 
 const chat = document.getElementById('chat');
