@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+## Commandes
+- `npm install` — installer les dependances
+- `npm run dev` — serveur local (`scripts/dev-server.js`), http://localhost:3000
+- `npm test` — tests unitaires (`node --test`, decouverte automatique dans `tests/`)
+- `npm run evaluate` — precision/rappel du detecteur sur `data/eval-messages.json`
+
+## Architecture
+- `api/*.js` — fonctions serverless Vercel (`export default async function handler(req, res)`),
+  servies aussi localement par `scripts/dev-server.js` (memes aides `res.status/json/send`).
+- `lib/detect.js` — moteur de detection, combine `rules.js` + `links.js` + `phone.js` + `bayes.js`.
+- `lib/store.js` — stockage (fichier local `.data/` en dev, Vercel Blob si `BLOB_READ_WRITE_TOKEN`).
+  Chemin Blob non teste en conditions reelles.
+- `public/` — pages HTML/CSS/JS sans framework, une page par route (`index.html` = `/`).
+- `data/training-messages.json` — exemples fictifs pour entrainer le classifieur bayesien.
+- `data/eval-messages.json` — jeu de test **distinct**, jamais utilise pour l'entrainement.
+
+## Conventions
+- Modules ES partout (`type: module`), pas de dependance sans raison explicite dans le code.
+- Tout le texte dynamique cote client passe par `textContent`/`createElement`, jamais `innerHTML`
+  avec une valeur venant de l'utilisateur ou de l'API (protection XSS).
+- Francais uniquement : aucun texte en somali ne doit etre ajoute.
+- TDD : un test echoue avant chaque correctif, `npm test` doit rester vert.
+
+## Regles de securite
+- **Pas de cle de tableau de bord par defaut.** `DASHBOARD_KEY` doit etre definie ; sinon
+  acces refuse partout (`lib/auth.js`, verification a temps constant).
+- La cle passe uniquement par l'en-tete `x-dashboard-key`, jamais dans l'URL/query string.
+- Export CSV : toute cellule passe par `lib/csvSafe.js` (neutralise `=`, `+`, `-`, `@` en tete
+  de cellule contre l'injection de formule).
+- Un signalement seul ne bloque jamais un numero : il faut plusieurs signaleurs distincts
+  (seuil dans `lib/store.js`) ou une confirmation moderateur (`/api/dashboard`, action
+  `confirme`/`rejete`), journalisee dans l'audit.
+- Webhook Twilio (`api/twilio-webhook.js`) **desactive** sauf `TWILIO_ENABLED=true` + signature
+  verifiee (`lib/twilioSignature.js`). Ne jamais l'activer sans acces fournis explicitement.
+- Limitation de requetes en memoire par IP (`lib/rateLimit.js`) sur `/api/verify`,
+  `/api/report`, `/api/whatsapp` — a remplacer par un store partage si le trafic grandit
+  (limite connue : ne tient pas compte entre plusieurs instances serverless).
+- Ne jamais afficher ni committer de secret (cles, tokens) dans le code ou `.env`.
