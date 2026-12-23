@@ -55,6 +55,17 @@ test('seul un moderateur peut confirmer un numero, qui apparait alors dans le bl
   assert.ok(confirmed.includes('77000004'));
 });
 
+test('des signalements concurrents ne s ecrasent pas (ecriture serialisee)', async () => {
+  const { addReport, listReports } = await import(`../lib/store.js?t=${Date.now()}6`);
+  await Promise.all(
+    Array.from({ length: 10 }, (_, i) =>
+      addReport({ numero: '77000006', motif: `test ${i}`, reporterHash: `r${i}` })
+    )
+  );
+  const reports = await listReports();
+  assert.equal(reports.length, 10, `attendu 10 signalements, obtenu ${reports.length}`);
+});
+
 test('les actions de moderation sont journalisees', async () => {
   const { addReport, updateReportStatus, listAudit } = await import(`../lib/store.js?t=${Date.now()}5`);
   await addReport({ numero: '77000005', motif: 'test', reporterHash: 'r1' });
