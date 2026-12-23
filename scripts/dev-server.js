@@ -2,6 +2,7 @@ import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { applySecurityHeaders } from '../lib/http.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -79,6 +80,7 @@ function pathToFileUrl(filePath) {
 }
 
 async function handleStatic(req, res, pathname) {
+  applySecurityHeaders(res);
   const filePath = path.join(publicDir, pathname);
   const candidates = [filePath, `${filePath}.html`, path.join(filePath, 'index.html')];
   for (const candidate of candidates) {
