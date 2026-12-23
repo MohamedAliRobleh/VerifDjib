@@ -22,6 +22,14 @@ test('un message neutre et legitime n alarme pas', () => {
   assert.ok(result.score < 30);
 });
 
+test('un vrai code de verification envoye par le service reste juge ok', () => {
+  const result = detectMessage({
+    text: 'Votre code de verification est 482913. Ne le partagez avec personne.',
+    numero: null
+  });
+  assert.equal(result.verdict, 'ok', `verdict obtenu ${result.verdict} (score ${result.score})`);
+});
+
 test('texte vide est gere sans erreur', () => {
   const result = detectMessage({ text: '', numero: null });
   assert.equal(result.verdict, 'ok');

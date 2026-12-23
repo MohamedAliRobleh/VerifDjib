@@ -20,6 +20,15 @@
     { "text": "stp n'oublie pas d'envoyer le rapport avant la reunion de 14h", "numero": null, "label": "legitime" },
     { "text": "Votre abonnement a ete renouvele avec succes, aucune action supplementaire requise", "numero": null, "label": "legitime" },
     { "text": "cc, on se retrouve a 18h devant le marche comme prevu", "numero": "77567890", "label": "legitime" },
-    { "text": "Bonsoir, merci de confirmer votre presence au mariage de samedi prochain", "numero": null, "label": "legitime" }
+    { "text": "Bonsoir, merci de confirmer votre presence au mariage de samedi prochain", "numero": null, "label": "legitime" },
+    { "text": "flicitation! vs ave gagne 2000000Fdj, env0yez votre pin durgence pr le retrait", "numero": null, "label": "arnaque" },
+    { "text": "SVP votre cte waafi bloke, donnez OTP mnt svp", "numero": null, "label": "arnaque" },
+    { "text": "URGENT envoyer 500Fdj de frais pr debloker le cadeau sinon perdu", "numero": null, "label": "arnaque" },
+    { "text": "bjr c'est D money, votre cte va etre ferme, donne ton code de verification vite", "numero": null, "label": "arnaque" },
+    { "text": "Votre code de verification est 482913. Ne le partagez avec personne.", "numero": null, "label": "legitime" },
+    { "text": "Rappel : paiement de votre facture electricite avant le 30, sinon coupure", "numero": null, "label": "legitime" },
+    { "text": "Transfert de 5000 FDJ recu de Fatouma via D-Money", "numero": null, "label": "legitime" },
+    { "text": "mrc bcp pr le cadeau d'anniversaire, on se voit ce soir", "numero": null, "label": "legitime" },
+    { "text": "Rdv urgent chez le dentiste demain matin, n'oublie pas", "numero": null, "label": "legitime" }
   ]
 }

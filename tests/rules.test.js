@@ -24,6 +24,16 @@ test('ne declenche rien sur un message neutre', () => {
   assert.deepEqual(result.reasons, []);
 });
 
+test('un vrai code de verification envoye par le service n est pas une demande de code', () => {
+  const result = scoreRules('Votre code de verification est 482913. Ne le partagez avec personne.');
+  assert.equal(result.score, 0, `score attendu 0, obtenu ${result.score}`);
+});
+
+test('detecte toujours une demande explicite meme avec donner a l infinitif', () => {
+  const result = scoreRules('Merci de nous donner votre pin pour continuer');
+  assert.ok(result.score >= 30);
+});
+
 test('le score est plafonne a 100', () => {
   const result = scoreRules(
     'URGENT code secret pin mot de passe felicitations vous avez gagne loterie tombola cadeau gratuit compte bloque suspendu carte bloquee transferer argent frais verser'
