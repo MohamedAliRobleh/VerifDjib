@@ -52,6 +52,9 @@ async function readBody(req) {
       return undefined;
     }
   }
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    return Object.fromEntries(new URLSearchParams(raw));
+  }
   return raw;
 }
 

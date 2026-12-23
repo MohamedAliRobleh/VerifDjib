@@ -1,10 +1,19 @@
 import { checkDashboardKey } from '../lib/auth.js';
 import { listReports } from '../lib/store.js';
 import { rowsToCsv } from '../lib/csvSafe.js';
-import { applySecurityHeaders } from '../lib/http.js';
+import { getClientIp, applySecurityHeaders } from '../lib/http.js';
+import { createRateLimiter } from '../lib/rateLimit.js';
+
+// Limite les tentatives de cle par IP pour freiner une force brute sur DASHBOARD_KEY.
+const limiter = createRateLimiter({ max: 10, windowMs: 60_000 });
 
 export default async function handler(req, res) {
   applySecurityHeaders(res);
+
+  const { allowed } = limiter.check(getClientIp(req));
+  if (!allowed) {
+    return res.status(429).json({ error: 'Trop de tentatives, reessayez dans une minute' });
+  }
 
   // La cle passe uniquement par l'en-tete, jamais dans l'URL (les URLs finissent dans
   // les journaux de serveurs et l'historique du navigateur).

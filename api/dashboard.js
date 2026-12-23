@@ -1,11 +1,20 @@
 import { checkDashboardKey } from '../lib/auth.js';
 import { listReports, updateReportStatus, listAudit } from '../lib/store.js';
-import { applySecurityHeaders } from '../lib/http.js';
+import { getClientIp, applySecurityHeaders } from '../lib/http.js';
+import { createRateLimiter } from '../lib/rateLimit.js';
 
 const MODERATION_ACTIONS = new Set(['confirme', 'rejete']);
 
+// Limite les tentatives de cle par IP pour freiner une force brute sur DASHBOARD_KEY.
+const limiter = createRateLimiter({ max: 10, windowMs: 60_000 });
+
 export default async function handler(req, res) {
   applySecurityHeaders(res);
+
+  const { allowed } = limiter.check(getClientIp(req));
+  if (!allowed) {
+    return res.status(429).json({ error: 'Trop de tentatives, reessayez dans une minute' });
+  }
 
   const providedKey = req.headers['x-dashboard-key'];
   if (!checkDashboardKey(process.env.DASHBOARD_KEY, providedKey)) {
