@@ -1,0 +1,21 @@
+{
+  "_note": "Exemples fictifs ecrits par l'equipe VerifDjib pour entrainer le classifieur local. Ne representent aucun cas reel. Jamais utilises pour l'evaluation (voir data/eval-messages.json).",
+  "exemples": [
+    { "text": "Felicitations vous avez gagne un cadeau surprise envoyez vos coordonnees pour recevoir votre prix", "label": "arnaque" },
+    { "text": "Votre compte est bloque cliquez ici immediatement et donnez votre code secret pour le debloquer", "label": "arnaque" },
+    { "text": "Urgent payez des frais de douane pour debloquer votre colis sinon il sera detruit", "label": "arnaque" },
+    { "text": "Vous avez gagne a la loterie nationale contactez-nous vite avec votre code confidentiel", "label": "arnaque" },
+    { "text": "Votre carte est bloquee suite a une activite suspecte verifiez votre identite en urgence", "label": "arnaque" },
+    { "text": "Cher client votre compte sera suspendu demain envoyez votre mot de passe pour le confirmer", "label": "arnaque" },
+    { "text": "Felicitations vous avez ete selectionne pour un cadeau gratuit cliquez sur ce lien", "label": "arnaque" },
+    { "text": "Dernier delai pour reclamer votre tombola envoyez vos informations personnelles", "label": "arnaque" },
+    { "text": "Bonjour le rendez-vous de demain est confirme a dix heures merci de votre ponctualite", "label": "legitime" },
+    { "text": "Votre facture mensuelle est disponible dans votre espace client habituel", "label": "legitime" },
+    { "text": "Merci pour votre commande elle sera livree sous deux jours ouvrables", "label": "legitime" },
+    { "text": "Le colis que vous attendiez est arrive au bureau de poste habituel", "label": "legitime" },
+    { "text": "Rappel votre reunion de travail commence a quatorze heures en salle principale", "label": "legitime" },
+    { "text": "Votre abonnement a ete renouvele avec succes aucune action supplementaire requise", "label": "legitime" },
+    { "text": "Bonsoir merci de confirmer votre presence au mariage de samedi prochain", "label": "legitime" },
+    { "text": "Le medecin vous attend demain matin pour votre consultation habituelle", "label": "legitime" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_note": "Jeu d'evaluation fictif ecrit par l'equipe VerifDjib, distinct du jeu d'entrainement. Sert uniquement a mesurer precision/rappel en interne : ce n'est pas une mesure de terrain.",
+  "exemples": [
+    { "text": "FELICITATION ou avez GAGNE 1000000fdj envoyer votre code secret pr debloquer le paiement", "numero": "+2348012345678", "label": "arnaque" },
+    { "text": "bjr ns sommes waafi votre cte est bloke svp donner votre pin pr le debloquer durgence", "numero": "+221771234567", "label": "arnaque" },
+    { "text": "URGENT ! votre compte D-Money va etre suspendu ds 24h, cliquez vite https://d-moneyy.dj/verif", "numero": null, "label": "arnaque" },
+    { "text": "flicitation vs avez gagne une tombola, envoyez vos coordonnee bancaire pr recevoir le prix", "numero": null, "label": "arnaque" },
+    { "text": "dernier delai, payez les frais de douane sinon votre colis sera detruit, rep vite", "numero": "+447911123456", "label": "arnaque" },
+    { "text": "cher client, votre carte waafi bloke, verifiez votre identite en urgence sur ce lien bit.ly/xyz", "numero": null, "label": "arnaque" },
+    { "text": "Ns avons bein recu votre dossier, un cadeau gratuit vs attend, donnez votre code otp", "numero": null, "label": "arnaque" },
+    { "text": "attention ! appelez ce numero immediatement votre compte dt.dj a ete pirate", "numero": "+233501234567", "label": "arnaque" },
+    { "text": "Bonjour, votre rendez-vous bancaire est confirme demain a 9h, merci d'apporter une piece d'identite", "numero": "77123456", "label": "legitime" },
+    { "text": "Rappel: reunion urgente demain matin au bureau, merci d'etre a l'heure", "numero": "77234567", "label": "legitime" },
+    { "text": "Votre solde est disponible dans l'application, aucune action requise de votre part", "numero": null, "label": "legitime" },
+    { "text": "bjr rdv confirme demain 10h au bureau, a tt a l'heure", "numero": "77345678", "label": "legitime" },
+    { "text": "Le colis que vous attendiez est arrive au bureau de poste habituel", "numero": null, "label": "legitime" },
+    { "text": "Votre facture mensuelle est disponible dans votre espace client habituel", "numero": null, "label": "legitime" },
+    { "text": "Merci pour votre commande, elle sera livree sous deux jours ouvrables", "numero": null, "label": "legitime" },
+    { "text": "Le medecin vous attend demain matin pour votre consultation habituelle", "numero": "77456789", "label": "legitime" },
+    { "text": "stp n'oublie pas d'envoyer le rapport avant la reunion de 14h", "numero": null, "label": "legitime" },
+    { "text": "Votre abonnement a ete renouvele avec succes, aucune action supplementaire requise", "numero": null, "label": "legitime" },
+    { "text": "cc, on se retrouve a 18h devant le marche comme prevu", "numero": "77567890", "label": "legitime" },
+    { "text": "Bonsoir, merci de confirmer votre presence au mariage de samedi prochain", "numero": null, "label": "legitime" }
+  ]
+}
