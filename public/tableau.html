@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VerifDjib — Tableau de bord</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href="/">Verifier</a>
+    <a href="/signaler">Signaler</a>
+    <a href="/whatsapp">Essayer sur WhatsApp</a>
+  </nav>
+
+  <main id="contenu" class="conteneur">
+    <h1>Tableau de bord — Autorites et operateurs</h1>
+
+    <section id="connexion">
+      <label for="cle">Cle du tableau de bord</label>
+      <input type="password" id="cle" name="cle" autocomplete="off" />
+      <label for="moderateur">Votre nom (pour le journal d'audit)</label>
+      <input type="text" id="moderateur" name="moderateur" autocomplete="off" />
+      <button type="button" id="bouton-connexion">Se connecter</button>
+      <p class="note">
+        La cle n'est jamais mise dans l'adresse du navigateur. Elle reste dans cet
+        onglet et n'est pas enregistree de maniere permanente.
+      </p>
+      <p class="note">
+        Limite connue du prototype : ce champ "nom" n'est pas un vrai compte
+        authentifie, juste une etiquette pour le journal. Des comptes nominatifs reels
+        restent a construire (voir le lot "Donnees").
+      </p>
+    </section>
+
+    <section id="tableau-bord" hidden>
+      <button type="button" id="bouton-export">Exporter la liste (CSV)</button>
+      <button type="button" id="bouton-actualiser">Actualiser</button>
+      <div id="erreur-tableau" class="erreur" aria-live="polite"></div>
+      <h2>Signalements</h2>
+      <table id="table-signalements">
+        <thead>
+          <tr>
+            <th scope="col">Numero</th>
+            <th scope="col">Motif</th>
+            <th scope="col">Statut</th>
+            <th scope="col">Date</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="corps-signalements"></tbody>
+      </table>
+
+      <h2>Journal d'audit</h2>
+      <table id="table-audit">
+        <thead>
+          <tr>
+            <th scope="col">Numero</th>
+            <th scope="col">Action</th>
+            <th scope="col">Moderateur</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        <tbody id="corps-audit"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/tableau.js"></script>
+</body>
+</html>

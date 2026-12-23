@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VerifDjib — Bot WhatsApp (simulation)</title>
+  <meta name="description" content="Essayez le bot VerifDjib dans une simulation de conversation WhatsApp." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href="/">Verifier</a>
+    <a href="/signaler">Signaler</a>
+    <a href="/whatsapp">Essayer sur WhatsApp</a>
+  </nav>
+
+  <main id="contenu" class="conteneur">
+    <h1>Bot WhatsApp <span class="badge-demo">Simulation</span></h1>
+    <p>
+      Ceci est une <strong>simulation</strong> dans le navigateur : aucun message n'est
+      envoye sur WhatsApp. Elle utilise le meme moteur de detection que la page d'accueil.
+    </p>
+
+    <div class="chat" id="chat" aria-live="polite"></div>
+
+    <form id="formulaire-chat" novalidate>
+      <label for="message" class="visually-hidden">Votre message</label>
+      <textarea id="message" name="message" rows="3" maxlength="2000" placeholder="Collez ici le SMS recu..."></textarea>
+      <button type="submit" id="bouton-envoyer">Envoyer au bot</button>
+    </form>
+  </main>
+
+  <script src="/js/whatsapp.js"></script>
+</body>
+</html>

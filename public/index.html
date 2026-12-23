@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VerifDjib — Verifier un SMS ou un numero</title>
+  <meta name="description" content="Verifiez gratuitement un SMS, un lien ou un numero suspect de mobile money a Djibouti." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href="/">Verifier</a>
+    <a href="/signaler">Signaler</a>
+    <a href="/whatsapp">Essayer sur WhatsApp</a>
+  </nav>
+
+  <main id="contenu" class="conteneur">
+    <h1>VerifDjib</h1>
+    <p>Avant de payer, verifiez un SMS, un lien ou un numero suspect. C'est gratuit et anonyme.</p>
+
+    <form id="formulaire-verif" novalidate>
+      <label for="texte">Collez le message ou le lien recu</label>
+      <textarea id="texte" name="texte" rows="5" maxlength="2000" placeholder="Ex: Felicitations, vous avez gagne..."></textarea>
+
+      <label for="numero">Numero de l'expediteur (optionnel)</label>
+      <input type="tel" id="numero" name="numero" maxlength="20" placeholder="Ex: 77123456" autocomplete="off" />
+
+      <button type="submit" id="bouton-verifier">Verifier maintenant</button>
+    </form>
+
+    <div id="resultat" aria-live="polite"></div>
+
+    <p class="note">VerifDjib ne stocke pas votre message. L'analyse se fait a chaque verification.</p>
+  </main>
+
+  <script src="/js/verify.js"></script>
+</body>
+</html>

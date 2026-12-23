@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VerifDjib — Signaler une arnaque</title>
+  <meta name="description" content="Signalez un numero utilise pour une arnaque au mobile money a Djibouti." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <nav class="principale" aria-label="Navigation principale">
+    <a href="/">Verifier</a>
+    <a href="/signaler">Signaler</a>
+    <a href="/whatsapp">Essayer sur WhatsApp</a>
+  </nav>
+
+  <main id="contenu" class="conteneur">
+    <h1>Signaler un numero</h1>
+    <p>
+      Votre signalement aide a proteger les autres. Un numero n'est bloque qu'apres
+      verification par plusieurs signalements independants ou par un moderateur :
+      un seul signalement ne suffit jamais a bloquer quelqu'un.
+    </p>
+
+    <form id="formulaire-signaler" novalidate>
+      <label for="numero">Numero a signaler</label>
+      <input type="tel" id="numero" name="numero" maxlength="20" required placeholder="Ex: 77123456" autocomplete="off" />
+
+      <label for="motif">Que s'est-il passe ? (optionnel)</label>
+      <textarea id="motif" name="motif" rows="4" maxlength="500" placeholder="Ex: demande de code secret par SMS"></textarea>
+
+      <button type="submit" id="bouton-signaler">Envoyer le signalement</button>
+    </form>
+
+    <div id="resultat" aria-live="polite"></div>
+  </main>
+
+  <script src="/js/signaler.js"></script>
+</body>
+</html>
