@@ -56,8 +56,30 @@ operateurs avant toute communication publique.
 
 - Le "nom de moderateur" du tableau de bord est un champ texte libre, pas un vrai
   compte authentifie. Des comptes nominatifs reels restent a construire.
-- Le stockage actuel (fichier local / Blob) n'est pas une base transactionnelle : une
-  comparaison d'options et une recommandation sont a faire (lot "Donnees").
+- Le stockage actuel (fichier local / Blob) n'est pas une base transactionnelle.
+  Recommandation : **Neon Postgres** (palier gratuit pour demarrer, serverless,
+  s'integre nativement a Vercel) — a provisionner quand vous etes pret (voir
+  "Migration prevue" ci-dessous). Pas encore fait : ca engage un compte/service
+  externe, donc ca attend votre feu vert.
 - Le bot `/whatsapp` est une simulation locale. L'integration Twilio reelle existe dans
   le code (`api/twilio-webhook.js`, signature verifiee) mais reste **desactivee** tant
   que les acces Twilio ne sont pas fournis.
+- Stockage fichier/Blob : un verrou en memoire evite la perte de donnees entre
+  requetes simultanees sur une meme instance, mais pas entre plusieurs instances
+  serverless. Encore une raison de migrer vers une vraie base le moment venu.
+
+## Migration prevue (quand la base sera provisionnee)
+
+Schema envisage (3 tables), reprenant tel quel ce que `lib/store.js` fait deja avec
+des fichiers JSON :
+
+- `signalements` (id, numero, motif, reporter_hash, statut, created_at)
+- `audit` (id, numero, action, moderateur_id, created_at)
+- `comptes` (id, nom, email, mot_de_passe_hash, role, created_at) — pour les
+  comptes nominatifs des autorites, pas encore implemente
+
+`lib/store.js` isole deja toute la logique de stockage derriere des fonctions
+(`addReport`, `listReports`, `updateReportStatus`...) : migrer consiste a remplacer
+l'implementation fichier/Blob par des requetes SQL, sans toucher aux appelants
+(`api/*.js`). Les donnees fictives (`data/*.json`) ne migrent jamais : elles servent
+uniquement aux tests et a l'evaluation, separees des vraies donnees de production.
