@@ -30,11 +30,12 @@ Voir `.env.example`. **`DASHBOARD_KEY` est obligatoire** pour acceder a `/tablea
 
 ## Technique
 
-- Node.js 20+, modules ES, HTML/CSS/JS sans framework.
+- Node.js 22+, modules ES, HTML/CSS/JS sans framework.
 - Fonctions serverless Vercel dans `api/`.
-- Stockage : Vercel Blob en production (si `BLOB_READ_WRITE_TOKEN` est defini), fichier
-  local dans `.data/` en developpement. **Ce chemin Blob n'a pas encore ete teste contre
-  un vrai token** : a valider avant toute mise en production.
+- Stockage : **Postgres (Neon, via Vercel Marketplace)** des que `DATABASE_URL` est
+  defini — schema dans `db/schema.sql`, applique avec `npm run db:push`. Sans cette
+  variable, VerifDjib retombe sur un fichier local dans `.data/` (developpement
+  uniquement, jamais utilise en production).
 - Detection (`lib/detect.js`) : regles (`lib/rules.js`), analyse de liens
   (`lib/links.js`), analyse de numero (`lib/phone.js`) et classifieur bayesien naif
   local (`lib/bayes.js`), entraine sur des exemples fictifs (`data/training-messages.json`).
@@ -55,31 +56,29 @@ operateurs avant toute communication publique.
 ## Limites connues (prototype)
 
 - Le "nom de moderateur" du tableau de bord est un champ texte libre, pas un vrai
-  compte authentifie. Des comptes nominatifs reels restent a construire.
-- Le stockage actuel (fichier local / Blob) n'est pas une base transactionnelle.
-  Recommandation : **Neon Postgres** (palier gratuit pour demarrer, serverless,
-  s'integre nativement a Vercel) — a provisionner quand vous etes pret (voir
-  "Migration prevue" ci-dessous). Pas encore fait : ca engage un compte/service
-  externe, donc ca attend votre feu vert.
+  compte authentifie. Des **comptes nominatifs reels** (table `comptes` : nom, email,
+  mot de passe hache, role) restent a construire — authentification, sessions, gestion
+  des acces. Une base transactionnelle existe maintenant (Neon), donc ce n'est plus
+  bloque techniquement, mais c'est une fonctionnalite distincte, pas encore planifiee.
 - Le bot `/whatsapp` est une simulation locale. L'integration Twilio reelle existe dans
   le code (`api/twilio-webhook.js`, signature verifiee) mais reste **desactivee** tant
   que les acces Twilio ne sont pas fournis.
-- Stockage fichier/Blob : un verrou en memoire evite la perte de donnees entre
-  requetes simultanees sur une meme instance, mais pas entre plusieurs instances
-  serverless. Encore une raison de migrer vers une vraie base le moment venu.
+- Stockage fichier local (uniquement utilise si `DATABASE_URL` est absent, donc en
+  developpement) : un verrou en memoire evite la perte de donnees entre requetes
+  simultanees sur une meme instance, mais pas entre plusieurs instances serverless.
+  Sans objet en production, ou Postgres gere nativement les ecritures concurrentes.
+- Escalade de signalements (seuil de signaleurs distincts) sous Postgres : deux
+  signalements vraiment simultanes sur le meme numero et des instances serverless
+  differentes peuvent retarder l'escalade d'un signalement (chacun ne voit que ce qui
+  est deja valide au moment ou il demarre). Sans consequence sur la securite : la
+  confirmation reste toujours soumise a un moderateur humain (`lib/store.js`).
 
-## Migration prevue (quand la base sera provisionnee)
+## Base de donnees
 
-Schema envisage (3 tables), reprenant tel quel ce que `lib/store.js` fait deja avec
-des fichiers JSON :
-
-- `signalements` (id, numero, motif, reporter_hash, statut, created_at)
-- `audit` (id, numero, action, moderateur_id, created_at)
-- `comptes` (id, nom, email, mot_de_passe_hash, role, created_at) — pour les
-  comptes nominatifs des autorites, pas encore implemente
-
-`lib/store.js` isole deja toute la logique de stockage derriere des fonctions
-(`addReport`, `listReports`, `updateReportStatus`...) : migrer consiste a remplacer
-l'implementation fichier/Blob par des requetes SQL, sans toucher aux appelants
-(`api/*.js`). Les donnees fictives (`data/*.json`) ne migrent jamais : elles servent
-uniquement aux tests et a l'evaluation, separees des vraies donnees de production.
+Postgres (Neon), provisionne via le Marketplace Vercel (`vercel integration add neon`).
+Schema dans `db/schema.sql` (2 tables : `signalements`, `audit`), applique avec
+`npm run db:push`. `lib/store.js` isole toute la logique de stockage derriere des
+fonctions (`addReport`, `listReports`, `updateReportStatus`...) : les appelants
+(`api/*.js`) ne savent pas quel backend est utilise. Les donnees fictives
+(`data/*.json`) ne migrent jamais : elles servent uniquement aux tests et a
+l'evaluation, separees des vraies donnees de production.

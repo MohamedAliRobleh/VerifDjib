@@ -2,16 +2,22 @@
 
 ## Commandes
 - `npm install` — installer les dependances
-- `npm run dev` — serveur local (`scripts/dev-server.js`), http://localhost:3000
-- `npm test` — tests unitaires (`node --test`, decouverte automatique dans `tests/`)
+- `npm run dev` — serveur local (`scripts/dev-server.js`), http://localhost:3000. Charge
+  `.env.local` s'il existe (donc la vraie base Neon si `vercel env pull` a ete fait).
+- `npm test` — tests unitaires (`node --test`, decouverte automatique dans `tests/`). Toujours
+  vert sans base ni reseau : les tests Postgres se sautent automatiquement si `DATABASE_URL`
+  n'est pas defini.
+- `npm run test:db` — tests contre la vraie base Neon (`tests/store.postgres.test.js`),
+  necessite `.env.local` avec `DATABASE_URL`.
+- `npm run db:push` — applique `db/schema.sql` sur la base Neon pointee par `.env.local`.
 - `npm run evaluate` — precision/rappel du detecteur sur `data/eval-messages.json`
 
 ## Architecture
 - `api/*.js` — fonctions serverless Vercel (`export default async function handler(req, res)`),
   servies aussi localement par `scripts/dev-server.js` (memes aides `res.status/json/send`).
 - `lib/detect.js` — moteur de detection, combine `rules.js` + `links.js` + `phone.js` + `bayes.js`.
-- `lib/store.js` — stockage (fichier local `.data/` en dev, Vercel Blob si `BLOB_READ_WRITE_TOKEN`).
-  Chemin Blob non teste en conditions reelles.
+- `lib/store.js` — stockage : Postgres (Neon) si `DATABASE_URL` est defini, sinon fichier local
+  `.data/` (dev uniquement, jamais utilise en production). Schema : `db/schema.sql`.
 - `public/` — pages HTML/CSS/JS sans framework, une page par route (`index.html` = `/`).
 - `data/training-messages.json` — exemples fictifs pour entrainer le classifieur bayesien.
 - `data/eval-messages.json` — jeu de test **distinct**, jamais utilise pour l'entrainement.

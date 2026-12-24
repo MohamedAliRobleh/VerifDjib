@@ -5,15 +5,16 @@
   "type": "module",
   "description": "VerifDjib - verification d'arnaques mobile money pour Djibouti",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "node scripts/dev-server.js",
+    "dev": "node --env-file-if-exists=.env.local scripts/dev-server.js",
     "test": "node --test",
-    "evaluate": "node scripts/evaluate.js"
+    "test:db": "node --env-file=.env.local --test tests/store.postgres.test.js",
+    "evaluate": "node scripts/evaluate.js",
+    "db:push": "node --env-file=.env.local scripts/migrate-db.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2",
-    "@vercel/blob": "^3.0.1"
+    "@neondatabase/serverless": "^1.2.2"
   }
 }
