@@ -37,7 +37,10 @@
   de cellule contre l'injection de formule).
 - Un signalement seul ne bloque jamais un numero : il faut plusieurs signaleurs distincts
   (seuil dans `lib/store.js`) ou une confirmation moderateur (`/api/dashboard`, action
-  `confirme`/`rejete`), journalisee dans l'audit.
+  `confirme`/`rejete`), journalisee dans l'audit. L'empreinte de signaleur (`lib/reporterHash.js`)
+  se base uniquement sur l'IP (+ sel) : ne jamais y ajouter le user-agent ou un autre en-tete
+  controle par le client, qui permettrait a un seul attaquant de se faire passer pour
+  plusieurs signaleurs distincts.
 - Webhook Twilio (`api/twilio-webhook.js`) **desactive** sauf `TWILIO_ENABLED=true` + signature
   verifiee (`lib/twilioSignature.js`). Ne jamais l'activer sans acces fournis explicitement.
 - Limitation de requetes en memoire par IP (`lib/rateLimit.js`) sur `/api/verify`,
