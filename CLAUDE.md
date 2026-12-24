@@ -43,6 +43,10 @@
   plusieurs signaleurs distincts.
 - Webhook Twilio (`api/twilio-webhook.js`) **desactive** sauf `TWILIO_ENABLED=true` + signature
   verifiee (`lib/twilioSignature.js`). Ne jamais l'activer sans acces fournis explicitement.
+- Webhook Infobip (`api/infobip-webhook.js`) **desactive** sauf `INFOBIP_ENABLED=true` + signature
+  `X-Hub-Signature` verifiee (`lib/infobipSignature.js`, HMAC-SHA256 sur le corps brut —
+  `bodyParser: false` obligatoire, voir `scripts/dev-server.js`). Ne jamais l'activer sans
+  acces fournis explicitement.
 - Limitation de requetes en memoire par IP (`lib/rateLimit.js`) sur `/api/verify`,
   `/api/report`, `/api/whatsapp`, `/api/dashboard`, `/api/export` — a remplacer par un
   store partage si le trafic grandit (limite connue : ne tient pas compte entre

@@ -1,4 +1,25 @@
 import { verifyTwilioSignature } from '../lib/twilioSignature.js';
+import { detectMessage } from '../lib/detect.js';
+
+const VERDICT_LABELS = { danger: 'Danger', suspect: 'Suspect', ok: 'OK' };
+
+function escapeXml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildReplyText(result) {
+  const label = VERDICT_LABELS[result.verdict] || result.verdict;
+  let message = `${label} — ${result.advice}`;
+  if (result.reasons.length > 0) {
+    message += `\n\nIndices : ${result.reasons.join(' ; ')}`;
+  }
+  return message;
+}
 
 // Webhook Twilio REEL : desactive par defaut. Ne pas activer sans acces Twilio fournis
 // explicitement par le porteur du projet (regle absolue : jamais de vrai message envoye
@@ -17,6 +38,13 @@ export default async function handler(req, res) {
     return res.status(403).json({ error: 'Signature Twilio invalide' });
   }
 
-  // Le traitement reel du message entrant sera branche ici une fois les acces fournis.
-  return res.status(200).json({ ok: true });
+  const incomingBody = req.body || {};
+  const text = typeof incomingBody.Body === 'string' ? incomingBody.Body : '';
+  const result = detectMessage({ text });
+  const replyText = escapeXml(buildReplyText(result));
+
+  const twiml = `<?xml version="1.0" encoding="UTF-8"?><Response><Message>${replyText}</Message></Response>`;
+
+  res.setHeader('Content-Type', 'text/xml; charset=utf-8');
+  return res.status(200).send(twiml);
 }

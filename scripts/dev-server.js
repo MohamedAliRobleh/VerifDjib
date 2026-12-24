@@ -69,7 +69,9 @@ async function handleApi(req, res, pathname) {
     return;
   }
   const mod = await import(`${pathToFileUrl(modulePath)}?t=${Date.now()}`);
-  req.body = await readBody(req);
+  if (mod.config?.api?.bodyParser !== false) {
+    req.body = await readBody(req);
+  }
   const url = new URL(req.url, `http://${req.headers.host}`);
   req.query = Object.fromEntries(url.searchParams);
   await mod.default(req, res);
