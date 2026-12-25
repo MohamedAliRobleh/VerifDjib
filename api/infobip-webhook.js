@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { verifyInfobipSignature } from '../lib/infobipSignature.js';
 import { detectMessage } from '../lib/detect.js';
 import { readRawBody } from '../lib/http.js';
@@ -18,10 +19,11 @@ function withScheme(baseUrl) {
   return trimmed.startsWith('http') ? trimmed : `https://${trimmed}`;
 }
 
-// API Messages generaliste d'Infobip (confirmee dans leur documentation, contrairement a
-// l'ancien chemin /whatsapp/1/message/text qui n'existe plus a l'URL documentee).
+// API WhatsApp dediee d'Infobip (/whatsapp/1/message/...), confirmee par un exemple
+// reel du compte du porteur du projet (requete de test generee depuis sa console
+// Infobip pour l'envoi de template, meme famille d'API que l'envoi de texte ici).
 async function sendWhatsappReply({ apiKey, baseUrl, sender, to, text }) {
-  await fetch(`${withScheme(baseUrl)}/messages-api/1/messages`, {
+  await fetch(`${withScheme(baseUrl)}/whatsapp/1/message/text`, {
     method: 'POST',
     headers: {
       Authorization: `App ${apiKey}`,
@@ -31,10 +33,10 @@ async function sendWhatsappReply({ apiKey, baseUrl, sender, to, text }) {
     body: JSON.stringify({
       messages: [
         {
-          channel: 'WHATSAPP',
-          sender,
-          destinations: [{ to }],
-          content: { body: { text, type: 'TEXT' } }
+          from: sender,
+          to,
+          messageId: crypto.randomUUID(),
+          content: { text }
         }
       ]
     })
@@ -60,6 +62,11 @@ export default async function handler(req, res) {
   const secret = process.env.INFOBIP_WEBHOOK_SECRET;
   const signature = req.headers['x-hub-signature'];
   const rawBody = await readRawBody(req);
+
+  console.log('[infobip-webhook] requete recue', {
+    hasSignatureHeader: Boolean(signature),
+    bodyLength: rawBody.length
+  });
 
   if (!verifyInfobipSignature(secret, rawBody, signature)) {
     return res.status(403).json({ error: 'Signature Infobip invalide' });

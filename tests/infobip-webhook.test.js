@@ -113,16 +113,16 @@ test('analyse le message et envoie une reponse via l API Infobip pour une arnaqu
 
     assert.equal(res.statusCode, 200);
     assert.equal(appels.length, 1);
-    assert.match(appels[0].url, /\/messages-api\/1\/messages$/);
+    assert.match(appels[0].url, /\/whatsapp\/1\/message\/text$/);
     assert.equal(appels[0].options.method, 'POST');
     assert.equal(appels[0].options.headers.Authorization, 'App cle-de-test');
 
     const corps = JSON.parse(appels[0].options.body);
     const message = corps.messages[0];
-    assert.equal(message.channel, 'WHATSAPP');
-    assert.equal(message.sender, '447860088970');
-    assert.equal(message.destinations[0].to, '25377123456');
-    assert.match(message.content.body.text, /Danger/);
+    assert.equal(message.from, '447860088970');
+    assert.equal(message.to, '25377123456');
+    assert.ok(message.messageId);
+    assert.match(message.content.text, /Danger/);
   } finally {
     global.fetch = fetchOriginal;
     delete process.env.INFOBIP_ENABLED;
