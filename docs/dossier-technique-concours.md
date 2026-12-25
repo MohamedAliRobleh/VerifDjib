@@ -36,7 +36,7 @@ VérifDjib s'adresse à deux publics :
 ### Pour les citoyens
 - **`/` — Vérification instantanée** : colle un SMS, un lien ou un numéro, obtiens un score et un avis explicatif en français.
 - **`/signaler`** : signale un numéro frauduleux (motif, canal, catégorie).
-- **`/whatsapp`** : interface de démonstration simulant un assistant WhatsApp (l'intégration réelle avec l'API WhatsApp Business/Twilio est codée et prête, mais désactivée tant que les accès officiels ne sont pas fournis — par choix, pour ne jamais activer un canal réel sans autorisation explicite).
+- **`/whatsapp`** : interface de démonstration simulant un assistant WhatsApp. En parallèle, deux intégrations réelles avec l'API WhatsApp Business (Twilio et Infobip) sont codées, déployées et activées en production — les messages envoyés sont bien livrés (confirmé par WhatsApp lui-même), mais le routage vers notre webhook ne fonctionne pas encore de bout en bout pour l'un comme pour l'autre ; le diagnostic est en cours (voir section 9). Par honnêteté, cette fonctionnalité n'est donc pas encore présentée comme opérationnelle.
 
 ### Pour les autorités
 - **`/tableau`** : tableau de bord de modération protégé par clé d'accès — liste des signalements, confirmation ou rejet par un modérateur, journal d'audit complet.
@@ -65,7 +65,7 @@ La sécurité a été traitée comme un axe central, pas un ajout :
 - **Anti-abus des signalements** : un signalement isolé ne bloque jamais un numéro — il faut plusieurs signaleurs réellement distincts (identifiés par IP, jamais par un en-tête que l'utilisateur contrôle) ou une confirmation humaine par un modérateur, journalisée dans l'audit.
 - **Limitation de requêtes** par adresse IP sur tous les points d'entrée sensibles (vérification, signalement, tableau de bord, export).
 - **Export CSV sécurisé** contre l'injection de formule.
-- **Canal WhatsApp/Twilio désactivé par défaut**, avec vérification de signature obligatoire s'il est un jour activé.
+- **Canaux WhatsApp (Twilio et Infobip) désactivés par défaut** (`TWILIO_ENABLED` / `INFOBIP_ENABLED`), chacun avec vérification de signature obligatoire dès qu'il est activé — jamais branché sans accès officiels fournis explicitement par le porteur du projet.
 - **Revue de sécurité dédiée** menée sur l'ensemble du code (catégories : validation des entrées, authentification, cryptographie, injection, exposition de données). Une vulnérabilité réelle a été identifiée et corrigée pendant le développement (usurpation possible de l'identité d'un signaleur via un en-tête contrôlé par le client) — corrigée, testée, déployée.
 
 ---
@@ -73,7 +73,7 @@ La sécurité a été traitée comme un axe central, pas un ajout :
 ## 7. Résultats obtenus
 
 - **Déployé en production**, accessible publiquement, connecté à une vraie base de données Postgres (pas une simulation).
-- **73 tests automatisés** (`node --test`), dont une suite dédiée exécutée contre la vraie base de production (7/7 réussis), pratique de développement piloté par les tests tout au long du projet.
+- **85 tests automatisés** (`node --test`), dont une suite dédiée exécutée contre la vraie base de production (7/7 réussis), pratique de développement piloté par les tests tout au long du projet.
 - **Évaluation interne du détecteur** : 100 % de précision et de rappel sur un jeu de 32 messages fictifs écrits en interne, distinct des exemples d'entraînement. *Important, par honnêteté : ce chiffre vient d'un petit jeu de test interne, pas d'une mesure en conditions réelles — il ne doit pas être lu comme une performance de terrain.*
 - **Pas encore de données d'adoption réelle ni de retours d'utilisateurs externes** au moment de la rédaction de ce dossier — c'est précisément l'étape suivante (voir section 9).
 
@@ -90,8 +90,8 @@ Nous situons honnêtement VérifDjib entre **Prototype avancé et MVP**, en prog
 ## 9. Prochaines étapes
 
 - Recueillir les retours d'au moins deux vrais testeurs à Djibouti.
+- Résoudre le problème de routage empêchant les messages WhatsApp entrants (Twilio comme Infobip, déjà activés en production avec signature vérifiée) d'atteindre notre webhook — diagnostic en cours.
 - Comptes nominatifs pour les agents d'autorité (authentification individuelle, remplaçant la clé d'accès partagée actuelle).
-- Activation réelle du canal WhatsApp Business, une fois les accès officiels obtenus.
 - Vérification formelle des domaines officiels des opérateurs auprès de D-Money, Waafi et de l'ANC.
 - Discussion avec l'ANC et les opérateurs sur l'usage de la liste de numéros confirmés frauduleux.
 
