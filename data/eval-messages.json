@@ -32,6 +32,25 @@
     { "text": "Rdv urgent chez le dentiste demain matin, n'oublie pas", "numero": null, "label": "legitime" },
     { "text": "Code secret requis, merci de nous le transmettre rapidement", "numero": null, "label": "arnaque" },
     { "text": "Merci de bien vouloir nous communiquer dans les plus brefs delais votre code secret", "numero": null, "label": "arnaque" },
-    { "text": "Ne communiquez jamais votre code a qui que ce soit, ni par SMS ni par telephone", "numero": null, "label": "legitime" }
+    { "text": "Ne communiquez jamais votre code a qui que ce soit, ni par SMS ni par telephone", "numero": null, "label": "legitime" },
+    { "text": "Erreur de transfert detectee, remboursement de 15000 FDJ disponible, composez *123*4567# avant minuit pour le recevoir", "numero": null, "label": "arnaque" },
+    { "text": "Votre transaction D-Money a echoue, pour etre rembourse tapez *555*0000# immediatement", "numero": null, "label": "arnaque" },
+    { "text": "Cher client, suite a une double facturation, vous avez droit a un remboursement. Composez *144*2580# des maintenant pour le recevoir", "numero": null, "label": "arnaque" },
+    { "text": "Bonjour je suis agent Waafi, pour valider le retrait de votre client donnez-moi le code recu par sms", "numero": null, "label": "arnaque" },
+    { "text": "Offre d'emploi disponible chez D-Money, envoyez 10000 FDJ de frais de dossier pour reserver votre place", "numero": null, "label": "arnaque" },
+    { "text": "Votre colis est bloque en douane, cliquez sur https://douane-djibouti-paiement.com pour payer les frais", "numero": null, "label": "arnaque" },
+    { "text": "Felicitation, vous etes le gagnant du jeu concours Waafi 2026 ! Pour reclamer votre prix de 300000 fdj, repondez avec votre code secret", "numero": null, "label": "arnaque" },
+    { "text": "ATTENTION dette impayee de 45000 fdj detectee sur votre numero, payez immediatement sinon poursuites", "numero": null, "label": "arnaque" },
+    { "text": "Ns sommes le service client D-Money, votre cte sera ferme dans 2h, confirmez votre pin pr eviter la fermeture", "numero": null, "label": "arnaque" },
+    { "text": "Votre compte a ete debloque avec succes suite a votre demande aupres de l'agence", "numero": null, "label": "legitime" },
+    { "text": "Pour consulter votre solde Waafi, composez *155# a tout moment", "numero": null, "label": "legitime" },
+    { "text": "Reunion urgente annulee, on se voit plutot jeudi", "numero": null, "label": "legitime" },
+    { "text": "Rappel : votre rendez-vous chez le medecin est maintenant confirme pour 15h", "numero": "77678901", "label": "legitime" },
+    { "text": "Le technicien va intervenir immediatement, merci de rester disponible", "numero": null, "label": "legitime" },
+    { "text": "Votre transfert de 5000 fdj vers Ahmed a bien ete effectue, merci d'utiliser D-Money", "numero": null, "label": "legitime" },
+    { "text": "bjr mrc pr votre aide, on se voit demain", "numero": null, "label": "legitime" },
+    { "text": "Nous recherchons un comptable, envoyez votre CV par email a rh@entreprise.dj", "numero": null, "label": "legitime" },
+    { "text": "Votre code de parrainage WAAFI est ABC123, partagez-le avec vos amis pour gagner des points", "numero": null, "label": "legitime" },
+    { "text": "Le marche sera ferme demain pour cause de feriee, revenez apres-demain", "numero": null, "label": "legitime" }
   ]
 }
