@@ -35,6 +35,19 @@ test('texte vide est gere sans erreur', () => {
   assert.equal(result.verdict, 'ok');
 });
 
+test('un verdict ok avec un signal detecte ne doit pas affirmer qu aucun signe n a ete trouve', () => {
+  const result = detectMessage({
+    text: "Jwaye Nwel! Pwofite 5,000 G gratis! Klike pou resevwa pa w https://hvqzd.buzz/bUZJMB",
+    numero: null
+  });
+  assert.equal(result.verdict, 'ok', `verdict obtenu ${result.verdict} (score ${result.score})`);
+  assert.ok(result.reasons.length > 0, 'un signal (lien suspect) devrait avoir ete detecte');
+  assert.ok(
+    !/aucun signe d.arnaque d[ée]tect[ée]/i.test(result.advice),
+    `le message ne doit pas contredire les raisons affichees juste en dessous : "${result.advice}"`
+  );
+});
+
 test('le verdict suspect existe pour les cas intermediaires', () => {
   const result = detectMessage({
     text: 'Votre compte sera suspendu bientot, verifiez vos informations',
