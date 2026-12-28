@@ -23,7 +23,11 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const [reports, audit] = await Promise.all([listReports(), listAudit()]);
-    return res.status(200).json({ reports, audit });
+    // L'empreinte de signaleur ne sert qu'au seuil interne de confirmation
+    // (lib/store.js) : aucun agent n'a besoin de la voir, et moins de donnees
+    // exposees au dashboard reduit ce qu'une session agent compromise peut livrer.
+    const reportsSansEmpreinte = reports.map(({ reporterHash, ...reste }) => reste);
+    return res.status(200).json({ reports: reportsSansEmpreinte, audit });
   }
 
   if (req.method === 'POST') {

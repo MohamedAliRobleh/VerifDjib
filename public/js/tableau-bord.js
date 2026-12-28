@@ -72,9 +72,17 @@ function rendreAudit(audit) {
   }
 }
 
-function deconnecter() {
+async function deconnecter() {
+  const jeton = jetonSession;
   sessionStorage.removeItem(CLE_SESSION_STORAGE);
   sessionStorage.removeItem(CLE_USERNAME_STORAGE);
+  if (jeton) {
+    try {
+      await fetch('/api/logout', { method: 'POST', headers: { 'x-session-token': jeton } });
+    } catch (err) {
+      // La deconnexion locale reste effective meme si l'appel reseau echoue.
+    }
+  }
   window.location.href = '/tableau';
 }
 
