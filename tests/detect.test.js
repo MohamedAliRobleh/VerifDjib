@@ -35,13 +35,31 @@ test('texte vide est gere sans erreur', () => {
   assert.equal(result.verdict, 'ok');
 });
 
-test('un verdict ok avec un signal detecte ne doit pas affirmer qu aucun signe n a ete trouve', () => {
+test('un lien suspect fait remonter le verdict a suspect au minimum, meme si le score global reste bas', () => {
   const result = detectMessage({
     text: "Jwaye Nwel! Pwofite 5,000 G gratis! Klike pou resevwa pa w https://hvqzd.buzz/bUZJMB",
     numero: null
   });
+  assert.equal(
+    result.verdict,
+    'suspect',
+    `verdict obtenu ${result.verdict} (score ${result.score}) : un lien suspect doit toujours au moins alerter`
+  );
+  assert.ok(result.reasons.some((r) => r.includes('.buzz')));
+});
+
+test('un simple raccourcisseur d url suffit a lui seul a passer en suspect', () => {
+  const result = detectMessage({ text: 'Regarde ca : https://bit.ly/abc123', numero: null });
+  assert.equal(result.verdict, 'suspect', `verdict obtenu ${result.verdict} (score ${result.score})`);
+});
+
+test('un signal isole non lie a un lien reste ok mais le dit honnetement', () => {
+  const result = detectMessage({
+    text: 'Service Dmoneyy, bonne journee a tous',
+    numero: null
+  });
   assert.equal(result.verdict, 'ok', `verdict obtenu ${result.verdict} (score ${result.score})`);
-  assert.ok(result.reasons.length > 0, 'un signal (lien suspect) devrait avoir ete detecte');
+  assert.ok(result.reasons.length > 0, 'un signal (marque deformee) devrait avoir ete detecte');
   assert.ok(
     !/aucun signe d.arnaque d[ée]tect[ée]/i.test(result.advice),
     `le message ne doit pas contredire les raisons affichees juste en dessous : "${result.advice}"`
