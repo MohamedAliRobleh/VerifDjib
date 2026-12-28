@@ -378,6 +378,27 @@ th {
   border-bottom-left-radius: 4px;
 }
 
+.bouton-installer {
+  min-height: auto;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--couleur-accent);
+}
+.bouton-installer:hover {
+  background: #166f61;
+}
+
+.instructions-installation {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  color: var(--couleur-texte-doux);
+  background: #eef4f7;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
 .badge-demo {
   display: inline-block;
   background: rgba(28, 140, 124, 0.12);
