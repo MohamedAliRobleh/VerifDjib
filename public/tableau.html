@@ -37,20 +37,34 @@
     </section>
 
     <section class="carte" id="connexion">
-      <label for="cle">Cle du tableau de bord</label>
-      <input type="password" id="cle" name="cle" autocomplete="off" />
-      <label for="moderateur">Votre nom (pour le journal d'audit)</label>
-      <input type="text" id="moderateur" name="moderateur" autocomplete="off" />
+      <label for="identifiant">Identifiant</label>
+      <input type="text" id="identifiant" name="identifiant" autocomplete="username" />
+      <label for="mot-de-passe">Mot de passe</label>
+      <input type="password" id="mot-de-passe" name="mot-de-passe" autocomplete="current-password" />
       <button type="button" id="bouton-connexion">Se connecter</button>
+      <div id="erreur-connexion" class="erreur" aria-live="polite"></div>
       <p class="note">
-        La cle n'est jamais mise dans l'adresse du navigateur. Elle reste dans cet
-        onglet et n'est pas enregistree de maniere permanente.
+        Votre identifiant et mot de passe restent dans cet onglet, jamais dans
+        l'adresse du navigateur. Chaque action de moderation est associee a votre
+        compte, pas a un nom tape librement.
       </p>
-      <p class="note">
-        Limite connue du prototype : ce champ "nom" n'est pas un vrai compte
-        authentifie, juste une etiquette pour le journal. Des comptes nominatifs reels
-        restent a construire (voir le lot "Donnees").
-      </p>
+
+      <details id="section-admin">
+        <summary>Administration : creer un compte agent</summary>
+        <label for="cle-admin">Cle d'administration</label>
+        <input type="password" id="cle-admin" name="cle-admin" autocomplete="off" />
+        <label for="nouvel-identifiant">Identifiant du nouvel agent</label>
+        <input type="text" id="nouvel-identifiant" name="nouvel-identifiant" autocomplete="off" />
+        <label for="nouveau-mot-de-passe">Mot de passe du nouvel agent</label>
+        <input type="password" id="nouveau-mot-de-passe" name="nouveau-mot-de-passe" autocomplete="off" />
+        <button type="button" id="bouton-creer-agent">Creer le compte</button>
+        <div id="erreur-admin" class="erreur" aria-live="polite"></div>
+        <p class="note">
+          Reserve a la cle d'administration (variable d'environnement DASHBOARD_KEY),
+          utilisee uniquement pour provisionner des comptes, jamais pour moderer au
+          quotidien.
+        </p>
+      </details>
     </section>
 
     <section class="carte" id="tableau-bord" hidden>

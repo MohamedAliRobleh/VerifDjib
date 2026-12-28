@@ -1,10 +1,10 @@
-import { checkDashboardKey } from '../lib/auth.js';
+import { resolveDashboardIdentity } from '../lib/dashboardAuth.js';
 import { listReports } from '../lib/store.js';
 import { rowsToCsv } from '../lib/csvSafe.js';
 import { getClientIp, applySecurityHeaders } from '../lib/http.js';
 import { createRateLimiter } from '../lib/rateLimit.js';
 
-// Limite les tentatives de cle par IP pour freiner une force brute sur DASHBOARD_KEY.
+// Limite les tentatives par IP pour freiner une force brute sur la cle ou les jetons.
 const limiter = createRateLimiter({ max: 10, windowMs: 60_000 });
 
 export default async function handler(req, res) {
@@ -15,11 +15,11 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Trop de tentatives, reessayez dans une minute' });
   }
 
-  // La cle passe uniquement par l'en-tete, jamais dans l'URL (les URLs finissent dans
-  // les journaux de serveurs et l'historique du navigateur).
-  const providedKey = req.headers['x-dashboard-key'];
-  if (!checkDashboardKey(process.env.DASHBOARD_KEY, providedKey)) {
-    return res.status(401).json({ error: 'Acces refuse : cle de tableau de bord manquante ou invalide' });
+  // La cle/le jeton passent uniquement par l'en-tete, jamais dans l'URL (les URLs
+  // finissent dans les journaux de serveurs et l'historique du navigateur).
+  const identite = await resolveDashboardIdentity(req);
+  if (!identite.authenticated) {
+    return res.status(401).json({ error: 'Acces refuse : identifiants manquants ou invalides' });
   }
 
   if (req.method !== 'GET') {

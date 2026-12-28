@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateVerifyPayload, validateReportPayload, ValidationError } from '../lib/validate.js';
+import { validateVerifyPayload, validateReportPayload, validateCreateAgentPayload, ValidationError } from '../lib/validate.js';
 
 test('accepte une charge utile de verification valide', () => {
   const result = validateVerifyPayload({ text: 'bonjour', numero: '77123456' });
@@ -27,4 +27,22 @@ test('valide un signalement avec motif', () => {
 
 test('rejette un signalement sans numero', () => {
   assert.throws(() => validateReportPayload({ motif: 'test' }), ValidationError);
+});
+
+test('valide une creation d agent avec identifiant et mot de passe corrects', () => {
+  const result = validateCreateAgentPayload({ username: 'fatouma_ahmed', password: 'un-mot-de-passe-solide' });
+  assert.equal(result.username, 'fatouma_ahmed');
+  assert.equal(result.password, 'un-mot-de-passe-solide');
+});
+
+test('rejette un identifiant d agent avec des caracteres non autorises', () => {
+  assert.throws(() => validateCreateAgentPayload({ username: 'fatouma ahmed!', password: 'un-mot-de-passe-solide' }), ValidationError);
+});
+
+test('rejette un identifiant d agent trop court', () => {
+  assert.throws(() => validateCreateAgentPayload({ username: 'ab', password: 'un-mot-de-passe-solide' }), ValidationError);
+});
+
+test('rejette un mot de passe d agent trop court', () => {
+  assert.throws(() => validateCreateAgentPayload({ username: 'fatouma', password: 'court' }), ValidationError);
 });

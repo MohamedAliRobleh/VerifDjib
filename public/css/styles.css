@@ -321,6 +321,11 @@ td button:hover {
   font-weight: 600;
 }
 
+.confirmation {
+  color: var(--couleur-ok);
+  font-weight: 600;
+}
+
 .note {
   font-size: 0.9rem;
   color: var(--couleur-texte-doux);

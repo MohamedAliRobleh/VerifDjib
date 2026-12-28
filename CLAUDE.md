@@ -33,6 +33,16 @@
 - **Pas de cle de tableau de bord par defaut.** `DASHBOARD_KEY` doit etre definie ; sinon
   acces refuse partout (`lib/auth.js`, verification a temps constant).
 - La cle passe uniquement par l'en-tete `x-dashboard-key`, jamais dans l'URL/query string.
+- **Moderation du tableau de bord (`/api/dashboard`, `/api/export`) : deux voies d'acces**,
+  arbitrees par `lib/dashboardAuth.js` (`resolveDashboardIdentity`). Un jeton de session
+  (`x-session-token`, obtenu via `/api/login`) identifie un agent nominatif reel ; l'identite
+  du moderateur dans l'audit vient alors de la session, jamais d'un champ fourni par le
+  client. La `DASHBOARD_KEY` (`x-dashboard-key`) reste une voie admin separee, reservee a la
+  creation de comptes d'agents (`/api/agents.js`) ; moderer via cette cle exige encore un
+  champ `moderator` explicite dans la requete. Mots de passe haches avec `lib/password.js`
+  (scrypt + sel aleatoire, comparaison a temps constant) ; comparaison toujours effectuee
+  meme si l'identifiant est inconnu, pour ne pas reveler par le temps de reponse quels
+  identifiants existent.
 - Export CSV : toute cellule passe par `lib/csvSafe.js` (neutralise `=`, `+`, `-`, `@` en tete
   de cellule contre l'injection de formule).
 - Un signalement seul ne bloque jamais un numero : il faut plusieurs signaleurs distincts

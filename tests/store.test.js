@@ -73,3 +73,65 @@ test('les actions de moderation sont journalisees', async () => {
   const audit = await listAudit();
   assert.ok(audit.some((entry) => entry.numero === '77000005' && entry.action === 'confirme'));
 });
+
+test('un agent cree peut ensuite etre retrouve par son nom d utilisateur', async () => {
+  const { createAgent, findAgentByUsername } = await import(`../lib/store.js?t=${Date.now()}7`);
+  await createAgent({ username: 'fatouma', passwordHash: 'hash-fictif' });
+  const agent = await findAgentByUsername('fatouma');
+  assert.ok(agent);
+  assert.equal(agent.username, 'fatouma');
+  assert.equal(agent.passwordHash, 'hash-fictif');
+});
+
+test('aucun agent trouve pour un nom d utilisateur inconnu', async () => {
+  const { findAgentByUsername } = await import(`../lib/store.js?t=${Date.now()}8`);
+  const agent = await findAgentByUsername('personne-ici');
+  assert.equal(agent, null);
+});
+
+test('la creation d un agent avec un nom deja pris est refusee', async () => {
+  const { createAgent } = await import(`../lib/store.js?t=${Date.now()}9`);
+  await createAgent({ username: 'ahmed', passwordHash: 'hash-1' });
+  await assert.rejects(() => createAgent({ username: 'ahmed', passwordHash: 'hash-2' }));
+});
+
+test('une session valide retrouve l agent qui la possede', async () => {
+  const { createAgent, createSession, findValidSession } = await import(`../lib/store.js?t=${Date.now()}10`);
+  const agent = await createAgent({ username: 'kadija', passwordHash: 'hash-fictif' });
+  const expiresAt = new Date(Date.now() + 60_000).toISOString();
+  await createSession({ token: 'jeton-test', agentId: agent.id, expiresAt });
+  const session = await findValidSession('jeton-test');
+  assert.ok(session);
+  assert.equal(session.username, 'kadija');
+});
+
+test('une session expiree n est plus valide', async () => {
+  const { createAgent, createSession, findValidSession } = await import(`../lib/store.js?t=${Date.now()}11`);
+  const agent = await createAgent({ username: 'moussa', passwordHash: 'hash-fictif' });
+  const expiresAt = new Date(Date.now() - 60_000).toISOString();
+  await createSession({ token: 'jeton-expire', agentId: agent.id, expiresAt });
+  const session = await findValidSession('jeton-expire');
+  assert.equal(session, null);
+});
+
+test('une session supprimee (deconnexion) n est plus valide', async () => {
+  const { createAgent, createSession, deleteSession, findValidSession } = await import(
+    `../lib/store.js?t=${Date.now()}12`
+  );
+  const agent = await createAgent({ username: 'warda', passwordHash: 'hash-fictif' });
+  const expiresAt = new Date(Date.now() + 60_000).toISOString();
+  await createSession({ token: 'jeton-a-supprimer', agentId: agent.id, expiresAt });
+  await deleteSession('jeton-a-supprimer');
+  const session = await findValidSession('jeton-a-supprimer');
+  assert.equal(session, null);
+});
+
+test('la liste des agents ne renvoie jamais les mots de passe haches', async () => {
+  const { createAgent, listAgents } = await import(`../lib/store.js?t=${Date.now()}13`);
+  await createAgent({ username: 'idriss', passwordHash: 'hash-secret' });
+  const agents = await listAgents();
+  assert.ok(agents.some((a) => a.username === 'idriss'));
+  for (const agent of agents) {
+    assert.equal(agent.passwordHash, undefined);
+  }
+});

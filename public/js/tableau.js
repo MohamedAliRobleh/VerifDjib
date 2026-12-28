@@ -1,14 +1,18 @@
-let cleCourante = '';
-let moderateurCourant = '';
+const CLE_SESSION_STORAGE = 'verifdjib_session_token';
+
+let jetonSession = sessionStorage.getItem(CLE_SESSION_STORAGE) || '';
 
 const sectionConnexion = document.getElementById('connexion');
 const sectionTableau = document.getElementById('tableau-bord');
+const erreurConnexion = document.getElementById('erreur-connexion');
 const erreurTableau = document.getElementById('erreur-tableau');
+const erreurAdmin = document.getElementById('erreur-admin');
 const corpsSignalements = document.getElementById('corps-signalements');
 const corpsAudit = document.getElementById('corps-audit');
 
-function afficherErreur(message) {
-  erreurTableau.textContent = message || '';
+function afficherErreur(element, message) {
+  element.className = 'erreur';
+  element.textContent = message || '';
 }
 
 function creerCellule(texte) {
@@ -56,72 +60,92 @@ function rendreAudit(audit) {
   }
 }
 
+function deconnecter() {
+  jetonSession = '';
+  sessionStorage.removeItem(CLE_SESSION_STORAGE);
+  sectionTableau.hidden = true;
+}
+
 async function chargerTableau() {
-  afficherErreur('');
+  afficherErreur(erreurTableau, '');
   try {
     const reponse = await fetch('/api/dashboard', {
-      headers: { 'x-dashboard-key': cleCourante }
+      headers: { 'x-session-token': jetonSession }
     });
     if (reponse.status === 401) {
-      afficherErreur('Cle invalide ou absente.');
-      sectionTableau.hidden = true;
+      afficherErreur(erreurConnexion, 'Session expiree ou invalide, reconnectez-vous.');
+      deconnecter();
       return;
     }
     const donnees = await reponse.json();
     if (!reponse.ok) {
-      afficherErreur(donnees.error || 'Erreur lors du chargement.');
+      afficherErreur(erreurTableau, donnees.error || 'Erreur lors du chargement.');
       return;
     }
     sectionTableau.hidden = false;
     rendreSignalements(donnees.reports || []);
     rendreAudit(donnees.audit || []);
   } catch (err) {
-    afficherErreur('Connexion impossible.');
+    afficherErreur(erreurTableau, 'Connexion impossible.');
   }
 }
 
 async function moderer(numero, action) {
-  if (!moderateurCourant) {
-    afficherErreur('Indiquez votre nom avant de moderer.');
-    return;
-  }
   try {
     const reponse = await fetch('/api/dashboard', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-dashboard-key': cleCourante
+        'x-session-token': jetonSession
       },
-      body: JSON.stringify({ numero, action, moderator: moderateurCourant })
+      body: JSON.stringify({ numero, action })
     });
     const donnees = await reponse.json();
     if (!reponse.ok) {
-      afficherErreur(donnees.error || 'Erreur lors de la moderation.');
+      afficherErreur(erreurTableau, donnees.error || 'Erreur lors de la moderation.');
       return;
     }
     await chargerTableau();
   } catch (err) {
-    afficherErreur('Connexion impossible.');
+    afficherErreur(erreurTableau, 'Connexion impossible.');
   }
 }
 
-document.getElementById('bouton-connexion').addEventListener('click', () => {
-  cleCourante = document.getElementById('cle').value;
-  moderateurCourant = document.getElementById('moderateur').value.trim();
-  chargerTableau();
+document.getElementById('bouton-connexion').addEventListener('click', async () => {
+  afficherErreur(erreurConnexion, '');
+  const username = document.getElementById('identifiant').value.trim();
+  const password = document.getElementById('mot-de-passe').value;
+  try {
+    const reponse = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const donnees = await reponse.json();
+    if (!reponse.ok) {
+      afficherErreur(erreurConnexion, donnees.error || 'Connexion refusee.');
+      return;
+    }
+    jetonSession = donnees.token;
+    sessionStorage.setItem(CLE_SESSION_STORAGE, jetonSession);
+    document.getElementById('mot-de-passe').value = '';
+    await chargerTableau();
+  } catch (err) {
+    afficherErreur(erreurConnexion, 'Connexion impossible.');
+  }
 });
 
 document.getElementById('bouton-actualiser').addEventListener('click', chargerTableau);
 
 document.getElementById('bouton-export').addEventListener('click', async () => {
-  afficherErreur('');
+  afficherErreur(erreurTableau, '');
   try {
     const reponse = await fetch('/api/export', {
-      headers: { 'x-dashboard-key': cleCourante }
+      headers: { 'x-session-token': jetonSession }
     });
     if (!reponse.ok) {
       const donnees = await reponse.json().catch(() => ({}));
-      afficherErreur(donnees.error || "Erreur lors de l'export.");
+      afficherErreur(erreurTableau, donnees.error || "Erreur lors de l'export.");
       return;
     }
     const blob = await reponse.blob();
@@ -134,6 +158,38 @@ document.getElementById('bouton-export').addEventListener('click', async () => {
     lien.remove();
     URL.revokeObjectURL(url);
   } catch (err) {
-    afficherErreur('Connexion impossible.');
+    afficherErreur(erreurTableau, 'Connexion impossible.');
   }
 });
+
+document.getElementById('bouton-creer-agent').addEventListener('click', async () => {
+  afficherErreur(erreurAdmin, '');
+  const cleAdmin = document.getElementById('cle-admin').value;
+  const nouvelIdentifiant = document.getElementById('nouvel-identifiant').value.trim();
+  const nouveauMotDePasse = document.getElementById('nouveau-mot-de-passe').value;
+  try {
+    const reponse = await fetch('/api/agents', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-dashboard-key': cleAdmin
+      },
+      body: JSON.stringify({ username: nouvelIdentifiant, password: nouveauMotDePasse })
+    });
+    const donnees = await reponse.json();
+    if (!reponse.ok) {
+      afficherErreur(erreurAdmin, donnees.error || 'Erreur lors de la creation du compte.');
+      return;
+    }
+    document.getElementById('nouvel-identifiant').value = '';
+    document.getElementById('nouveau-mot-de-passe').value = '';
+    erreurAdmin.className = 'confirmation';
+    erreurAdmin.textContent = `Compte "${donnees.username}" cree.`;
+  } catch (err) {
+    afficherErreur(erreurAdmin, 'Connexion impossible.');
+  }
+});
+
+if (jetonSession) {
+  chargerTableau();
+}
