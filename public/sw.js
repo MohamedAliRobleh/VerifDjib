@@ -1,7 +1,7 @@
 // Service worker minimal : met en cache l'app shell (pages, CSS, JS, icones) pour un
 // usage hors-ligne basique. Les appels /api/* passent toujours par le reseau : la
 // detection d'arnaque ne doit jamais repondre depuis un cache perime.
-const CACHE = 'verifdjib-v2';
+const CACHE = 'verifdjib-v3';
 
 const RESSOURCES_STATIQUES = [
   '/',

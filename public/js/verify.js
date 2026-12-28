@@ -69,7 +69,81 @@ function creerIconeVerdict(verdict) {
   return svg;
 }
 
-function renderResultat(container, result) {
+function creerSectionSignalement(result, texteMessage) {
+  const section = document.createElement('div');
+  section.className = 'signalement-inline';
+
+  const statut = document.createElement('div');
+  statut.setAttribute('aria-live', 'polite');
+
+  let champNumero = null;
+
+  if (result.numeroSignalement && !result.numeroDetecteAutomatiquement) {
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.textContent = `Signaler le numero ${result.numeroSignalement}`;
+    bouton.addEventListener('click', () => envoyerSignalement(result.numeroSignalement, texteMessage, bouton, statut));
+    section.appendChild(bouton);
+  } else {
+    const label = document.createElement('label');
+    label.setAttribute('for', 'numero-signalement-inline');
+    label.textContent = result.numeroSignalement
+      ? 'Numero detecte dans le message (verifiez-le avant d\'envoyer) :'
+      : 'Quel numero vous a envoye ce message ?';
+    section.appendChild(label);
+
+    champNumero = document.createElement('input');
+    champNumero.type = 'tel';
+    champNumero.id = 'numero-signalement-inline';
+    champNumero.maxLength = 20;
+    champNumero.value = result.numeroSignalement || '';
+    section.appendChild(champNumero);
+
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.textContent = 'Signaler ce numero';
+    bouton.addEventListener('click', () => envoyerSignalement(champNumero.value, texteMessage, bouton, statut));
+    section.appendChild(bouton);
+  }
+
+  section.appendChild(statut);
+  return section;
+}
+
+async function envoyerSignalement(numero, texteMessage, bouton, statut) {
+  if (!numero || !numero.trim()) {
+    statut.className = 'erreur';
+    statut.textContent = 'Entrez un numero a signaler.';
+    return;
+  }
+
+  bouton.disabled = true;
+  statut.className = '';
+  statut.textContent = '';
+
+  try {
+    const reponse = await fetch('/api/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ numero: numero.trim(), motif: (texteMessage || '').slice(0, 500) })
+    });
+    const donnees = await reponse.json();
+    if (!reponse.ok) {
+      statut.className = 'erreur';
+      statut.textContent = donnees.error || "Erreur lors de l'envoi du signalement.";
+      bouton.disabled = false;
+      return;
+    }
+    statut.className = 'confirmation';
+    statut.textContent = 'Signalement envoye. Merci de contribuer a proteger les autres.';
+  } catch (err) {
+    statut.className = 'erreur';
+    statut.textContent = 'Connexion impossible. Verifiez votre reseau et reessayez.';
+    bouton.disabled = false;
+  }
+}
+
+function renderResultat(container, result, texteMessage) {
   container.innerHTML = '';
 
   const bloc = document.createElement('div');
@@ -97,6 +171,10 @@ function renderResultat(container, result) {
       liste.appendChild(item);
     }
     contenu.appendChild(liste);
+  }
+
+  if (result.verdict !== 'ok') {
+    contenu.appendChild(creerSectionSignalement(result, texteMessage));
   }
 
   bloc.appendChild(contenu);
@@ -139,7 +217,7 @@ formulaire.addEventListener('submit', async (event) => {
     if (!reponse.ok) {
       renderErreur(resultat, donnees.error || 'Une erreur est survenue.');
     } else {
-      renderResultat(resultat, donnees);
+      renderResultat(resultat, donnees, texte);
     }
   } catch (err) {
     renderErreur(resultat, 'Connexion impossible. Verifiez votre reseau et reessayez.');
@@ -148,3 +226,12 @@ formulaire.addEventListener('submit', async (event) => {
     bouton.textContent = 'Verifier maintenant';
   }
 });
+
+// Arrivee depuis le menu "Partager" du telephone (Share Target, Android, app installee) :
+// le texte partage arrive en parametre d'URL, on le pre-remplit et on verifie directement.
+const texteParatage = new URLSearchParams(window.location.search).get('texte');
+if (texteParatage) {
+  document.getElementById('texte').value = texteParatage;
+  window.history.replaceState(null, '', window.location.pathname);
+  formulaire.requestSubmit();
+}

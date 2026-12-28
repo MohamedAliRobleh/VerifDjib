@@ -318,6 +318,35 @@ td button:hover {
   color: var(--couleur-texte);
 }
 
+.signalement-inline {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.signalement-inline label {
+  color: inherit;
+}
+
+.signalement-inline input {
+  max-width: 220px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.signalement-inline button {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
+  border: 1.5px solid currentColor;
+  min-height: 40px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+}
+.signalement-inline button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
 .erreur {
   color: var(--couleur-danger);
   font-weight: 600;

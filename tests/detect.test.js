@@ -73,3 +73,33 @@ test('le verdict suspect existe pour les cas intermediaires', () => {
   });
   assert.ok(['suspect', 'danger'].includes(result.verdict));
 });
+
+test('le numero explicitement fourni est propose pour le signalement', () => {
+  const result = detectMessage({ text: 'Bonjour', numero: '77123456' });
+  assert.equal(result.numeroSignalement, '77123456');
+  assert.equal(result.numeroDetecteAutomatiquement, false);
+});
+
+test('un numero trouve dans le texte est propose pour le signalement quand aucun n est fourni', () => {
+  const result = detectMessage({
+    text: 'Envoyez le code au 77123456 avant ce soir',
+    numero: null
+  });
+  assert.equal(result.numeroSignalement, '77123456');
+  assert.equal(result.numeroDetecteAutomatiquement, true);
+});
+
+test('aucun numero propose si ni le champ ni le texte n en contiennent un', () => {
+  const result = detectMessage({ text: 'Felicitations, vous avez gagne', numero: null });
+  assert.equal(result.numeroSignalement, null);
+  assert.equal(result.numeroDetecteAutomatiquement, false);
+});
+
+test('le numero fourni explicitement est prioritaire sur celui du texte', () => {
+  const result = detectMessage({
+    text: 'Envoyez au 77000000',
+    numero: '77123456'
+  });
+  assert.equal(result.numeroSignalement, '77123456');
+  assert.equal(result.numeroDetecteAutomatiquement, false);
+});
