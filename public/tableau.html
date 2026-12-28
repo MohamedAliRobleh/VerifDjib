@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VerifDjib — Tableau de bord</title>
+  <title>VerifDjib — Connexion agent</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
 <body>
   <div class="bandeau-nationale" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-  <header class="entete">
+  <header class="entete entete-agents">
     <nav class="principale" aria-label="Navigation principale">
       <a class="marque" href="/">
         <svg class="marque-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -23,20 +23,13 @@
         </svg>
         <span>VerifDjib</span>
       </a>
-      <div class="liens-nav">
-        <a href="/">Verifier</a>
-        <a href="/signaler">Signaler</a>
-        <a href="/whatsapp">Essayer sur WhatsApp</a>
-      </div>
+      <span class="badge-autorite">Espace agents</span>
     </nav>
   </header>
 
-  <main id="contenu" class="conteneur">
-    <section class="intro">
-      <h1>Tableau de bord — Autorites et operateurs</h1>
-    </section>
-
+  <main id="contenu" class="conteneur-connexion">
     <section class="carte" id="connexion">
+      <h1 style="font-size: 1.4rem; margin-top: 0;">Connexion agent</h1>
       <label for="identifiant">Identifiant</label>
       <input type="text" id="identifiant" name="identifiant" autocomplete="username" />
       <label for="mot-de-passe">Mot de passe</label>
@@ -48,59 +41,7 @@
         l'adresse du navigateur. Chaque action de moderation est associee a votre
         compte, pas a un nom tape librement.
       </p>
-
-      <details id="section-admin">
-        <summary>Administration : creer un compte agent</summary>
-        <label for="cle-admin">Cle d'administration</label>
-        <input type="password" id="cle-admin" name="cle-admin" autocomplete="off" />
-        <label for="nouvel-identifiant">Identifiant du nouvel agent</label>
-        <input type="text" id="nouvel-identifiant" name="nouvel-identifiant" autocomplete="off" />
-        <label for="nouveau-mot-de-passe">Mot de passe du nouvel agent</label>
-        <input type="password" id="nouveau-mot-de-passe" name="nouveau-mot-de-passe" autocomplete="off" />
-        <button type="button" id="bouton-creer-agent">Creer le compte</button>
-        <div id="erreur-admin" class="erreur" aria-live="polite"></div>
-        <p class="note">
-          Reserve a la cle d'administration (variable d'environnement DASHBOARD_KEY),
-          utilisee uniquement pour provisionner des comptes, jamais pour moderer au
-          quotidien.
-        </p>
-      </details>
-    </section>
-
-    <section class="carte" id="tableau-bord" hidden>
-      <button type="button" id="bouton-export">Exporter la liste (CSV)</button>
-      <button type="button" id="bouton-actualiser">Actualiser</button>
-      <div id="erreur-tableau" class="erreur" aria-live="polite"></div>
-      <h2>Signalements</h2>
-      <div class="table-scroll">
-        <table id="table-signalements">
-          <thead>
-            <tr>
-              <th scope="col">Numero</th>
-              <th scope="col">Motif</th>
-              <th scope="col">Statut</th>
-              <th scope="col">Date</th>
-              <th scope="col">Action</th>
-            </tr>
-          </thead>
-          <tbody id="corps-signalements"></tbody>
-        </table>
-      </div>
-
-      <h2>Journal d'audit</h2>
-      <div class="table-scroll">
-        <table id="table-audit">
-          <thead>
-            <tr>
-              <th scope="col">Numero</th>
-              <th scope="col">Action</th>
-              <th scope="col">Moderateur</th>
-              <th scope="col">Date</th>
-            </tr>
-          </thead>
-          <tbody id="corps-audit"></tbody>
-        </table>
-      </div>
+      <a class="lien-discret" href="/tableau-admin">Administration : creer un compte agent</a>
     </section>
   </main>
 
