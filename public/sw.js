@@ -1,7 +1,7 @@
 // Service worker minimal : met en cache l'app shell (pages, CSS, JS, icones) pour un
 // usage hors-ligne basique. Les appels /api/* passent toujours par le reseau : la
 // detection d'arnaque ne doit jamais repondre depuis un cache perime.
-const CACHE = 'verifdjib-v3';
+const CACHE = 'verifdjib-v4';
 
 const RESSOURCES_STATIQUES = [
   '/',
@@ -38,16 +38,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Reseau en priorite (pour voir une mise a jour deployee des le premier chargement) ;
+  // le cache ne sert que de secours hors-ligne, jamais de reponse perimee quand le
+  // reseau est disponible.
   event.respondWith(
-    caches.match(event.request).then((reponseCache) => {
-      const reponseReseau = fetch(event.request)
-        .then((reponse) => {
-          const copie = reponse.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copie));
-          return reponse;
-        })
-        .catch(() => reponseCache);
-      return reponseCache || reponseReseau;
-    })
+    fetch(event.request)
+      .then((reponse) => {
+        const copie = reponse.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copie));
+        return reponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
