@@ -31,3 +31,14 @@ test('une url avec @ dans l hote est tres suspecte', () => {
   const result = scoreLinks('Lien: https://d-money.dj@evil.example.com/');
   assert.ok(result.score >= 30);
 });
+
+test('un domaine aleatoire sur une extension tres utilisee pour l arnaque est signale', () => {
+  const result = scoreLinks('Klike pou resevwa pa w https://hvqzd.buzz/bUZJMB/fr-fr?1025958827902979193&s=wa&');
+  assert.ok(result.score >= 15, `score obtenu ${result.score}`);
+  assert.ok(result.reasons.some((r) => r.id === 'url_tld_suspect'));
+});
+
+test('une extension courante (.com) n est pas penalisee pour l extension seule', () => {
+  const result = scoreLinks('Plus d infos sur https://exemple.com/aide');
+  assert.ok(!result.reasons.some((r) => r.id === 'url_tld_suspect'));
+});
