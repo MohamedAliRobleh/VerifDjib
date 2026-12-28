@@ -103,3 +103,41 @@ test('le numero fourni explicitement est prioritaire sur celui du texte', () => 
   assert.equal(result.numeroSignalement, '77123456');
   assert.equal(result.numeroDetecteAutomatiquement, false);
 });
+
+test('un numero deja confirme par les moderateurs est toujours juge dangereux', () => {
+  const result = detectMessage({
+    text: 'Bonjour, tout va bien ?',
+    numero: '77123456',
+    confirmedNumbers: ['77123456']
+  });
+  assert.equal(result.verdict, 'danger');
+  assert.equal(result.score, 100);
+  assert.ok(result.reasons.some((r) => /deja.*confirme/i.test(r)));
+});
+
+test('la comparaison avec les numeros confirmes ignore les separateurs', () => {
+  const result = detectMessage({
+    text: 'Bonjour',
+    numero: '77 12 34 56',
+    confirmedNumbers: ['77123456']
+  });
+  assert.equal(result.verdict, 'danger');
+});
+
+test('un numero confirme trouve dans le texte (sans champ explicite) est aussi bloque', () => {
+  const result = detectMessage({
+    text: 'Contactez le 77123456 pour un remboursement',
+    numero: null,
+    confirmedNumbers: ['77123456']
+  });
+  assert.equal(result.verdict, 'danger');
+});
+
+test('un numero absent de la liste confirmee n est pas affecte', () => {
+  const result = detectMessage({
+    text: 'Bonjour, votre rendez-vous est confirme pour demain',
+    numero: '77999999',
+    confirmedNumbers: ['77123456']
+  });
+  assert.equal(result.verdict, 'ok');
+});

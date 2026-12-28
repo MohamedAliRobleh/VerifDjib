@@ -44,7 +44,7 @@ function rendreSignalements(reports) {
 
     const tdAction = document.createElement('td');
     const boutonConfirmer = document.createElement('button');
-    boutonConfirmer.textContent = 'Confirmer';
+    boutonConfirmer.textContent = 'Bloquer';
     boutonConfirmer.addEventListener('click', () => moderer(report.numero, 'confirme'));
 
     const boutonRejeter = document.createElement('button');

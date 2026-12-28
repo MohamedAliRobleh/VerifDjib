@@ -2,6 +2,7 @@ import { detectMessage } from '../lib/detect.js';
 import { validateVerifyPayload, ValidationError } from '../lib/validate.js';
 import { createRateLimiter } from '../lib/rateLimit.js';
 import { getClientIp, applySecurityHeaders } from '../lib/http.js';
+import { getConfirmedNumbers } from '../lib/store.js';
 
 const limiter = createRateLimiter({ max: 20, windowMs: 60_000 });
 
@@ -19,7 +20,8 @@ export default async function handler(req, res) {
 
   try {
     const { text, numero } = validateVerifyPayload(req.body);
-    const result = detectMessage({ text, numero });
+    const confirmedNumbers = await getConfirmedNumbers();
+    const result = detectMessage({ text, numero, confirmedNumbers });
     return res.status(200).json(result);
   } catch (err) {
     if (err instanceof ValidationError) {
