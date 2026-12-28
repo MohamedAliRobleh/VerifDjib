@@ -5,32 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VerifDjib — Bot WhatsApp (simulation)</title>
   <meta name="description" content="Essayez le bot VerifDjib dans une simulation de conversation WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0b4a6f" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VerifDjib" />
 </head>
 <body>
+  <div class="bandeau-nationale" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-  <nav class="principale" aria-label="Navigation principale">
-    <a href="/">Verifier</a>
-    <a href="/signaler">Signaler</a>
-    <a href="/whatsapp">Essayer sur WhatsApp</a>
-  </nav>
+  <header class="entete">
+    <nav class="principale" aria-label="Navigation principale">
+      <a class="marque" href="/">
+        <svg class="marque-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2.6 19.6 5.5V11C19.6 15.9 16.6 19.6 12 21.3 7.4 19.6 4.4 15.9 4.4 11V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M8.6 12 10.9 14.3 15.4 9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>VerifDjib</span>
+      </a>
+      <div class="liens-nav">
+        <a href="/">Verifier</a>
+        <a href="/signaler">Signaler</a>
+        <a href="/whatsapp" aria-current="page">Essayer sur WhatsApp</a>
+      </div>
+    </nav>
+  </header>
 
   <main id="contenu" class="conteneur">
-    <h1>Bot WhatsApp <span class="badge-demo">Simulation</span></h1>
-    <p>
-      Ceci est une <strong>simulation</strong> dans le navigateur : aucun message n'est
-      envoye sur WhatsApp. Elle utilise le meme moteur de detection que la page d'accueil.
-    </p>
+    <section class="intro">
+      <h1>Bot WhatsApp <span class="badge-demo">Simulation</span></h1>
+      <p class="chapo">
+        Ceci est une <strong>simulation</strong> dans le navigateur : aucun message n'est
+        envoye sur WhatsApp. Elle utilise le meme moteur de detection que la page d'accueil.
+      </p>
+    </section>
 
-    <div class="chat" id="chat" aria-live="polite"></div>
+    <section class="carte">
+      <div class="chat" id="chat" aria-live="polite"></div>
 
-    <form id="formulaire-chat" novalidate>
-      <label for="message" class="visually-hidden">Votre message</label>
-      <textarea id="message" name="message" rows="3" maxlength="2000" placeholder="Collez ici le SMS recu..."></textarea>
-      <button type="submit" id="bouton-envoyer">Envoyer au bot</button>
-    </form>
+      <form id="formulaire-chat" novalidate>
+        <label for="message" class="visually-hidden">Votre message</label>
+        <textarea id="message" name="message" rows="3" maxlength="2000" placeholder="Collez ici le SMS recu..."></textarea>
+        <button type="submit" id="bouton-envoyer">Envoyer au bot</button>
+      </form>
+    </section>
   </main>
 
   <script src="/js/whatsapp.js"></script>
+  <script src="/js/pwa.js" defer></script>
 </body>
 </html>
