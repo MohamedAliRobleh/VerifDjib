@@ -51,6 +51,27 @@ test('un conseil de securite au negatif n est pas une demande de code', () => {
   assert.equal(result.score, 0, `score attendu 0, obtenu ${result.score}`);
 });
 
+test('detecte un faux remboursement via composition d un code USSD', () => {
+  const result = scoreRules(
+    'Une erreur de transfert a ete detectee sur votre compte. Pour recevoir votre remboursement de 25000 FDJ, composez *123*1234# maintenant.'
+  );
+  assert.ok(result.score >= 30, `score attendu >= 30, obtenu ${result.score}`);
+  assert.ok(result.reasons.some((r) => r.id === 'code_ussd'), 'la regle code_ussd aurait du se declencher');
+});
+
+test('une simple instruction USSD legitime (consultation de solde) ne declenche rien', () => {
+  const result = scoreRules('Composez *123# pour consulter votre solde D-Money a tout moment.');
+  assert.ok(
+    !result.reasons.some((r) => r.id === 'code_ussd'),
+    'la regle code_ussd ne doit pas se declencher sans narratif suspect (remboursement/erreur/blocage)'
+  );
+});
+
+test('maintenant declenche le signal d urgence', () => {
+  const result = scoreRules('Repondez maintenant pour eviter tout probleme');
+  assert.ok(result.score >= 15, `score attendu >= 15, obtenu ${result.score}`);
+});
+
 test('le score est plafonne a 100', () => {
   const result = scoreRules(
     'URGENT code secret pin mot de passe felicitations vous avez gagne loterie tombola cadeau gratuit compte bloque suspendu carte bloquee transferer argent frais verser'
