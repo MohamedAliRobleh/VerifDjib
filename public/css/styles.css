@@ -555,6 +555,25 @@ header.entete-agents {
   margin-bottom: 4px;
 }
 
-.en-tete-section h1 {
+.en-tete-section h1,
+.en-tete-section h2 {
   margin: 0;
+}
+
+.identite-agent .lien-discret,
+.identite-agent .lien-discret:hover {
+  color: inherit;
+}
+
+.titre-connexion {
+  font-size: 1.4rem;
+  margin-top: 0;
+}
+
+.titre-carte {
+  margin-top: 0;
+}
+
+.note-section {
+  margin-top: -8px;
 }

@@ -23,7 +23,7 @@
         </svg>
         <span>VerifDjib</span>
       </a>
-      <span class="identite-agent">Connecte : <strong id="nom-agent">...</strong> — <a class="lien-discret" href="#" id="lien-deconnexion" style="color:inherit">se deconnecter</a></span>
+      <span class="identite-agent">Connecte : <strong id="nom-agent">...</strong> — <a class="lien-discret" href="#" id="lien-deconnexion">se deconnecter</a></span>
     </nav>
   </header>
 
@@ -51,13 +51,13 @@
 
     <section class="carte">
       <div class="en-tete-section">
-        <h2 style="margin:0;">Signalements</h2>
+        <h2>Signalements</h2>
         <div>
           <button type="button" id="bouton-export">Exporter la liste (CSV)</button>
           <button type="button" id="bouton-actualiser">Actualiser</button>
         </div>
       </div>
-      <p style="margin-top:-8px; color: var(--couleur-texte-doux); font-size: 0.9rem;">
+      <p class="note note-section">
         Cette liste est destinee aux operateurs (D-Money, Waafi, Djibouti Telecom) : eux
         seuls peuvent bloquer un numero confirme avant qu'il n'atteigne d'autres citoyens.
         VerifDjib confirme et transmet, mais ne peut pas bloquer un SMS lui-meme.
@@ -79,7 +79,7 @@
     </section>
 
     <section class="carte">
-      <h2 style="margin-top:0;">Journal d'audit</h2>
+      <h2 class="titre-carte">Journal d'audit</h2>
       <div class="table-scroll">
         <table id="table-audit">
           <thead>
